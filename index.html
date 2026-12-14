@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Request Kit — free Google review QR card &amp; message templates</title>
+<meta name="description" content="Free, browser-only Google review request kit: print a QR counter card, copy ready-made WhatsApp/SMS/email request messages and calm reply templates. No signup, no backend — your data stays in your browser.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:title" content="Review Request Kit">
+<meta property="og:description" content="Print a QR review card, copy polite request messages, reply calmly to reviews — free, private, browser-only.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://virabuilds.github.io/review-request-kit/">
+<meta property="og:image" content="https://api.microlink.io?url=https%3A%2F%2Fvirabuilds.github.io%2Freview-request-kit%2F&screenshot=true&meta=false&embed=screenshot.url">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E7C66'/%3E%3Crect x='12' y='12' width='16' height='16' rx='4' fill='none' stroke='white' stroke-width='5'/%3E%3Crect x='36' y='12' width='16' height='16' rx='4' fill='none' stroke='white' stroke-width='5'/%3E%3Crect x='12' y='36' width='16' height='16' rx='4' fill='none' stroke='white' stroke-width='5'/%3E%3Crect x='38' y='38' width='12' height='12' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Set colour mode before first paint to avoid a flash. Properly closed script tag.
+  try {
+    var m = localStorage.getItem('rrk.mode');
+    if (m !== 'dark' && m !== 'light') {
+      m = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-mode', m);
+  } catch (e) { /* keep the default */ }
+</script>
+</head>
+<body>
+<a class="skip-link no-print" href="#main">Skip to content</a>
+
+<header class="site-header no-print">
+  <div class="container header-inner">
+    <a class="brand" href="#main" aria-label="Review Request Kit — home">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false">
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="currentColor"></rect>
+        <rect x="14" y="14" width="14" height="14" rx="3.5" fill="none" stroke="var(--brand-ink)" stroke-width="4.5"></rect>
+        <rect x="36" y="14" width="14" height="14" rx="3.5" fill="none" stroke="var(--brand-ink)" stroke-width="4.5"></rect>
+        <rect x="14" y="36" width="14" height="14" rx="3.5" fill="none" stroke="var(--brand-ink)" stroke-width="4.5"></rect>
+        <rect x="38" y="38" width="11" height="11" fill="var(--brand-ink)"></rect>
+      </svg>
+      <span>Review Request Kit</span>
+    </a>
+    <div class="header-actions">
+      <button id="mode-toggle" class="btn btn-sm btn-ghost" type="button" aria-pressed="false">Dark mode</button>
+      <button id="print-header" class="btn btn-sm" type="button">Print card</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero no-print">
+    <div class="container">
+      <h1>Ask every customer for a Google review. Free.</h1>
+      <p class="lede">Review Request Kit prints a QR counter card and writes polite request and reply messages for you.
+      Built for salons, clinics, caf&eacute;s, barbers and any small business that lives on word of mouth.
+      Everything runs in your browser: no signup, no subscription, nothing sent automatically.</p>
+      <div class="chip-row" aria-label="Quick facts">
+        <span class="chip">$0, forever — no account</span>
+        <span class="chip">A $299&ndash;399/mo job done for free (reported list prices)</span>
+        <span class="chip">Your data never leaves this browser</span>
+        <span class="chip">Works offline once loaded</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div id="sample-banner" class="banner no-print" hidden role="status">
+      <p><strong>Sample data loaded.</strong> This is not your business — replace the details in step 1, or press “Load sample” later to start over.</p>
+      <button id="banner-dismiss" class="btn btn-sm btn-ghost" type="button">Got it</button>
+    </div>
+
+    <div class="layout">
+      <div class="editor">
+        <section id="sec-details" class="block no-print" aria-labelledby="h-details">
+          <h2 id="h-details"><span class="step-num" aria-hidden="true">1</span>Your business &amp; review link</h2>
+
+          <div class="field">
+            <label for="business-name">Business name</label>
+            <input id="business-name" name="business-name" type="text" maxlength="70" autocomplete="organization" placeholder="e.g. Bella's Barbershop">
+          </div>
+
+          <div class="field">
+            <label for="review-input">Google review link or Place ID</label>
+            <input id="review-input" name="review-input" type="text" spellcheck="false" autocomplete="off"
+                   placeholder="ChIJ&hellip; or https://search.google.com/local/writereview?placeid=&hellip;"
+                   aria-describedby="review-hint review-status">
+            <p id="review-hint" class="hint">Paste either one. A Place ID (starts with <code>ChIJ</code>) is best — the kit builds the official write-a-review link from it.</p>
+            <p id="review-status" class="field-status" role="status"></p>
+          </div>
+
+          <details class="help">
+            <summary>How do I find my Place ID or review link?</summary>
+            <ol>
+              <li>Open Google’s <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Place ID Finder</a> (developers.google.com).</li>
+              <li>Search your business the way a customer would, and click its card on the map.</li>
+              <li>Copy the Place ID (a string starting with <code>ChIJ</code>) and paste it into the field above.</li>
+              <li>Alternatively, your Business Profile manager may offer a shareable “Get more reviews” link — see <a href="https://support.google.com/business/answer/16816815" target="_blank" rel="noopener">Google’s help page</a>. If you have that link, paste it instead.</li>
+            </ol>
+            <p>A Place ID never expires, and the kit builds Google’s official write-a-review endpoint from it:
+            <code>https://search.google.com/local/writereview?placeid=YOUR_ID</code>.</p>
+          </details>
+
+          <div class="field">
+            <label for="phone">Phone / WhatsApp number (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 0100" aria-describedby="phone-hint">
+            <p id="phone-hint" class="hint">Used only for the “Open in WhatsApp” and “Open SMS” buttons. Full international format, e.g. +1 555 0100.</p>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-export" class="btn btn-sm btn-ghost" type="button">Export settings (JSON)</button>
+            <button id="btn-import" class="btn btn-sm btn-ghost" type="button">Import settings</button>
+            <input id="import-file" type="file" accept=".json,application/json" hidden>
+            <span class="btn-sep" aria-hidden="true"></span>
+            <button id="btn-load-sample" class="btn btn-sm btn-ghost" type="button">Load sample</button>
+            <button id="btn-clear" class="btn btn-sm btn-ghost" type="button">Clear everything</button>
+          </div>
+        </section>
+
+        <section id="sec-card" class="block no-print" aria-labelledby="h-card">
+          <h2 id="h-card"><span class="step-num" aria-hidden="true">2</span>Print your QR counter card</h2>
+          <p class="block-lede">The preview updates live as you type. When it looks right, press Print — the editor hides itself and only the card prints. Enable “Background graphics” in the print dialog so colours come out.</p>
+          <div class="two-col">
+            <div class="field">
+              <label for="card-theme">Colour theme</label>
+              <select id="card-theme" name="card-theme">
+                <option value="ink">Classic ink (black &amp; white)</option>
+                <option value="forest">Forest green</option>
+                <option value="plum">Plum</option>
+                <option value="sunset">Sunset</option>
+                <option value="ocean">Ocean blue</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="card-size">Print size</label>
+              <select id="card-size" name="card-size">
+                <option value="a4">A4 poster</option>
+                <option value="a6">A6 counter card</option>
+                <option value="mini">Business card (90 &times; 54 mm)</option>
+              </select>
+            </div>
+          </div>
+          <button id="print-card" class="btn" type="button">Print card</button>
+          <p class="hint">Test-scan the QR with a phone before printing a batch — Google can change how review links behave.</p>
+        </section>
+
+        <section id="sec-messages" class="block no-print" aria-labelledby="h-messages">
+          <h2 id="h-messages"><span class="step-num" aria-hidden="true">3</span>Copy-paste request messages</h2>
+          <p class="block-lede">One neutral ask for every customer — change the tone if you like, never the honesty. Business name and review link are filled in automatically. “Open” buttons only prefill a draft; you always press send yourself.</p>
+
+          <h3>WhatsApp</h3>
+          <div id="wa-cards" class="msg-grid"></div>
+          <p id="wa-note" class="hint" hidden>Add your phone number in step 1 to get the “Open in WhatsApp” buttons.</p>
+
+          <h3>SMS (short)</h3>
+          <div id="sms-cards" class="msg-grid"></div>
+          <p id="sms-note" class="hint" hidden>Add your phone number in step 1 to get the “Open SMS” buttons. If your phone opens a blank message, just copy the text instead.</p>
+
+          <h3>Email</h3>
+          <div id="email-cards" class="msg-grid"></div>
+        </section>
+
+        <section id="sec-replies" class="block no-print" aria-labelledby="h-replies">
+          <h2 id="h-replies"><span class="step-num" aria-hidden="true">4</span>Reply to reviews</h2>
+          <p class="block-lede">Public replies that future customers will read. Keep them calm and specific, and never argue in public.</p>
+          <div class="field">
+            <label for="customer-name">Customer name (optional)</label>
+            <input id="customer-name" name="customer-name" type="text" maxlength="70" autocomplete="off" placeholder="e.g. Maya" aria-describedby="customer-name-hint">
+            <p id="customer-name-hint" class="hint">Leave empty for a generic “Hi there” reply.</p>
+          </div>
+
+          <h3>For 5-star reviews</h3>
+          <div id="good-reply-cards" class="reply-grid"></div>
+
+          <h3>For 1-star, unfair or angry reviews</h3>
+          <div id="bad-reply-cards" class="reply-grid"></div>
+          <p class="policy-note">You can invite the customer to contact you privately — but never offer payment, discounts or gifts in exchange for changing or deleting a review.</p>
+        </section>
+
+        <section id="sec-limits" class="block no-print limits" aria-labelledby="h-limits">
+          <h2 id="h-limits">Honest limits — please read</h2>
+          <ul class="limits-list">
+            <li><strong>Nothing is sent automatically.</strong> The kit builds text, links and a QR code — you copy, print and send everything yourself.</li>
+            <li><strong>No review gating.</strong> Every customer gets the same neutral ask, however their visit went. Filtering out unhappy customers to get only positive reviews violates Google’s policies.</li>
+            <li><strong>No incentives.</strong> Do not offer discounts, gifts or upgrades in exchange for reviews — and never only for positive ones.</li>
+            <li><strong>No fake reviews.</strong> Do not write reviews for your own business or ask friends and family to pose as customers.</li>
+            <li><strong>Your data stays in this browser</strong> (localStorage). Clearing site data erases it — export a JSON backup if you care about it.</li>
+            <li><strong>Pricing comparisons</strong> (Birdeye ~$299/location/mo, Podium ~$399/mo) are publicly reported list prices at the time of writing; they change and vary by plan and region. This kit is not affiliated with Google, Birdeye or Podium.</li>
+            <li><strong>Google can change how review links work.</strong> Test-scan the QR and click the links before you print or send anything.</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="stage" aria-label="Live card preview">
+        <div class="stage-inner">
+          <h2 class="stage-title no-print">Live preview</h2>
+          <p class="stage-note no-print">This is exactly what the printed card shows.</p>
+          <div id="qr-card" class="qr-card" data-theme="ink" data-size="a6">
+            <div class="qr-card-body">
+              <p id="card-biz-name" class="qr-card-name">Your business name</p>
+              <p class="qr-card-tagline">Enjoyed your visit? Scan to leave a review</p>
+              <div class="qr-frame">
+                <canvas id="qr-canvas" role="img" aria-label="QR code that opens your Google review page"></canvas>
+                <div id="qr-placeholder" class="qr-placeholder" hidden>
+                  <p id="qr-placeholder-text">Add your review link or Place ID in step 1 to generate the QR code.</p>
+                </div>
+              </div>
+              <p class="qr-card-foot">Reviews help small businesses like yours. Thank you.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <p>Review Request Kit — free, private, offline-first. No account, no tracking, nothing sent automatically.</p>
+    <p class="footer-meta">MIT licensed &middot; Built by ViraBuilds &middot; <a href="https://virabuilds.github.io/review-request-kit/">virabuilds.github.io/review-request-kit</a></p>
+    <details class="donate">
+      <summary>Donate (thank you!)</summary>
+      <ul>
+        <li>TON: <code>UQAdlJHWw-2wkhmYEQDVb-bfsNdwKEFfF5T4MtuBSw5GJrdD</code></li>
+        <li>EVM: <code>0xf38cAF0757B611fD625cA2c392b24D79025D62c9</code></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
