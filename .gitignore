@@ -1,0 +1,22 @@
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# No build step and no dependencies — nothing else to ignore.
+# (If you add tooling later, ignore node_modules/ and dist/ here.)
+
+
+
+
+
+
+
+
+
