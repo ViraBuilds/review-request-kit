@@ -1,16 +1,20 @@
 # OS junk
 .DS_Store
 Thumbs.db
-Desktop.ini
+desktop.ini
 
 # Editors
 .vscode/
 .idea/
-*.swp
-*~
 
-# No build step and no dependencies — nothing else to ignore.
-# (If you add tooling later, ignore node_modules/ and dist/ here.)
+# Logs and temp
+*.log
+*.tmp
+
+# Local dev / test tooling (not part of the shipped site)
+node_modules/
+__pycache__/
+
 
 
 
